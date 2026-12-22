@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { getFairteilerDashboardData } from '@/server/fairteiler/queries';
+import { getFairteilerDashboardData } from '@/server/fairteiler/api-client';
 import { fairteilerKeys } from '@/server/fairteiler/query-keys';
 import { FairteilerDashboard } from './fairteiler-dashboard';
 import { FairteilerDashboardGridSkeleton } from './fairteiler-dashboard-grid-skeleton';

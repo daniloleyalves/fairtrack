@@ -20,14 +20,15 @@ import { Skeleton } from '@ui/skeleton';
 import { ConfirmModal } from '@/components/confirm-modal';
 import { invokeAction } from '@/lib/hooks/use-form-action';
 import { MemberRolesEnum } from '@/lib/auth/auth-permissions';
-import { getActiveFairteiler } from '@/server/fairteiler/queries';
+import { getActiveFairteiler } from '@/server/fairteiler/api-client';
 import { fairteilerKeys } from '@/server/fairteiler/query-keys';
 import {
   createQrCodeAction,
   revokeQrCodeAction,
   updateQrCodeAction,
 } from '@/server/qr-code/actions';
-import { getQrCodes, FairteilerQrCodeListItem } from '@/server/qr-code/queries';
+import { getQrCodes } from '@/server/qr-code/api-client';
+import type { FairteilerQrCodeListItem } from '@/server/qr-code/queries';
 import { qrCodeKeys } from '@/server/qr-code/query-keys';
 import { qrCodeUrl } from '@/server/qr-code/constants';
 import { downloadBlob, renderQrPoster } from '../lib/qr-poster';

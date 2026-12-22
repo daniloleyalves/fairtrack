@@ -10,7 +10,7 @@ import {
 import {
   getCategories,
   getCategoriesByFairteiler,
-} from '@server/fairteiler/queries';
+} from '@server/fairteiler/api-client';
 import { categoryKeys } from '@server/fairteiler/query-keys';
 import { GenericItem } from '@server/db/db-types';
 import { Badge } from '@ui/badge';
