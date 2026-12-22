@@ -33,53 +33,43 @@ import {
   ValidationError,
 } from '../error-handling';
 
-/**
- * IMPORTANT: This function is NOT ATOMIC. It performs multiple database
- * inserts sequentially. If an error occurs after the first insert but
- * before the last (e.g., the `checkin` insert fails after the `food`
- * insert succeeds), the database will be in an inconsistent state
- * (an orphaned `food` record without a corresponding `checkin`).
- *
- * The ideal solution is to wrap these operations in a database transaction
- * (`db.transaction(...)`). Since that is not available in the current
- * setup, be aware of this potential data integrity issue.
- */
 export async function checkinContribution(
   fairteilerId: string,
   userId: string,
   payload: ContributionItem[],
   createdAt?: Date,
 ) {
-  const insertedFoods = [];
+  if (payload.length === 0) return [];
 
   try {
-    for (const c of payload) {
-      const [newFood] = await db
+    const [insertedFoods] = await db.batch([
+      db
         .insert(food)
-        .values({
-          id: c.foodId,
-          title: c.title,
-          originId: c.originId,
-          categoryId: c.categoryId,
-          companyId: c.companyId,
-          company: c.company,
-          cool: false,
-          allergens: c.allergens,
-          comment: c.comment,
-        })
-        .returning();
-
-      await db.insert(checkin).values({
-        id: c.id,
-        userId: userId,
-        foodId: c.foodId,
-        fairteilerId: fairteilerId,
-        quantity: c.quantity,
-        ...(createdAt && { createdAt }),
-      });
-
-      insertedFoods.push(newFood);
-    }
+        .values(
+          payload.map((c) => ({
+            id: c.foodId,
+            title: c.title,
+            originId: c.originId,
+            categoryId: c.categoryId,
+            companyId: c.companyId,
+            company: c.company,
+            cool: false,
+            allergens: c.allergens,
+            comment: c.comment,
+          })),
+        )
+        .returning(),
+      db.insert(checkin).values(
+        payload.map((c) => ({
+          id: c.id,
+          userId: userId,
+          foodId: c.foodId,
+          fairteilerId: fairteilerId,
+          quantity: c.quantity,
+          ...(createdAt && { createdAt }),
+        })),
+      ),
+    ]);
     return insertedFoods;
   } catch (e) {
     handleDatabaseError(e, 'checkinContribution');
@@ -381,12 +371,8 @@ export async function addVersionHistoryRecord(
     field: string;
   },
 ) {
-  // --- WARNING: This is not an atomic operation ---
-  // The first operation can succeed and the second one can fail,
-  // leading to inconsistent data. -> no transactions in neon http driver yet (change it: TODO)
-
   const [error] = await attempt(
-    Promise.all([
+    db.batch([
       db.insert(contributionVersionHistory).values({
         checkinId: payload.checkinId,
         userId: userId,
