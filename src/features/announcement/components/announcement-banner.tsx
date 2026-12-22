@@ -19,10 +19,8 @@ import { cn } from '@/lib/utils';
 import { invokeAction } from '@/lib/hooks/use-form-action';
 import { dismissAnnouncementAction } from '@/server/announcement/actions';
 import type { AnnouncementAudience } from '@/server/announcement/dal';
-import {
-  Announcement,
-  getVisibleAnnouncements,
-} from '@/server/announcement/queries';
+import { getVisibleAnnouncements } from '@/server/announcement/api-client';
+import type { Announcement } from '@/server/announcement/queries';
 import { announcementKeys } from '@/server/announcement/query-keys';
 
 export function AnnouncementBanner({

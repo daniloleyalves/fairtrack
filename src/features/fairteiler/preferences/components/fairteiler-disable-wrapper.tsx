@@ -7,7 +7,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { FairteilerWithMembers } from '@/server/db/db-types';
 import { toggleFairteilerDisabled } from '@/lib/auth/auth-actions';
 import { invokeAction } from '@/lib/hooks/use-form-action';
-import { getActiveFairteiler } from '@/server/fairteiler/queries';
+import { getActiveFairteiler } from '@/server/fairteiler/api-client';
 import { fairteilerKeys } from '@/server/fairteiler/query-keys';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { UserIcon } from 'lucide-react';

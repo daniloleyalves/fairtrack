@@ -3,10 +3,9 @@ import { afterEach, describe, expect, it, vi } from 'vite-plus/test';
 import { render, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-// next-safe-action's server-action helpers are 'use server' modules; they
-// can't run in jsdom. Mock the four required server queries with resolvable
-// stubs so the hook ordering check is the only thing under test.
-vi.mock('@/server/fairteiler/queries', () => ({
+// Mock the API fetchers with resolvable stubs so the hook ordering check is
+// the only thing under test.
+vi.mock('@/server/fairteiler/api-client', () => ({
   getActiveFairteiler: vi.fn().mockResolvedValue({
     id: 'f1',
     name: 'Test',
@@ -18,7 +17,7 @@ vi.mock('@/server/fairteiler/queries', () => ({
   getCompaniesByFairteiler: vi.fn().mockResolvedValue([]),
 }));
 
-vi.mock('@/server/tutorial/queries', () => ({
+vi.mock('@/server/tutorial/api-client', () => ({
   getFairteilerTutorialWithSteps: vi.fn().mockResolvedValue(null),
 }));
 

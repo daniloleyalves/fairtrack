@@ -12,7 +12,7 @@ import { z } from 'zod';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { formTableViewEnum } from '@/server/db/schema';
 import { updateUserPreferencesAction } from '@/server/user/actions';
-import { getUserPreferences } from '@/server/user/queries';
+import { getUserPreferences } from '@/server/user/api-client';
 import { userKeys } from '@/server/user/query-keys';
 import { invokeAction } from '@/lib/hooks/use-form-action';
 import { toast } from 'sonner';

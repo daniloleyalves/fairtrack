@@ -17,7 +17,7 @@ import {
 } from '@/components/ui/popover';
 import { formatNumber } from '@/lib/utils';
 import { vContribution } from '@/server/db/db-types';
-import { getVersionHistoryByCheckinId } from '@/server/contribution/queries';
+import { getVersionHistoryByCheckinId } from '@/server/contribution/api-client';
 import { contributionKeys } from '@/server/contribution/query-keys';
 import { useQueryClient } from '@tanstack/react-query';
 import type { ColumnDef, Row } from '@tanstack/react-table';

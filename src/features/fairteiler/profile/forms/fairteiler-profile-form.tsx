@@ -23,7 +23,7 @@ import { z } from 'zod';
 import { FairteilerWithMembers } from '@server/db/db-types';
 import { FairteilerTagsWrapper } from '../components/fairteiler-tags-wrapper';
 import { useFormAction } from '@/lib/hooks/use-form-action';
-import { getActiveFairteiler } from '@/server/fairteiler/queries';
+import { getActiveFairteiler } from '@/server/fairteiler/api-client';
 import { fairteilerKeys } from '@/server/fairteiler/query-keys';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { FairteilerProfileFormSkeleton } from './fairteiler-profile-form-skeleton';

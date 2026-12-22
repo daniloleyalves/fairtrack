@@ -2,8 +2,9 @@ import { blobPathNames } from '@/lib/config/blob-storage-config';
 import { captureUnexpected } from '@/server/_lib/sentry-capture';
 import * as Sentry from '@sentry/nextjs';
 import { del, put } from '@vercel/blob';
-import { NextRequest, NextResponse } from 'next/server';
+import { connection, NextRequest, NextResponse } from 'next/server';
 import { ZodError } from 'zod';
+import { NotFoundError, PermissionError } from './error-handling';
 
 /**
  * A custom error class for authentication/authorization issues.
@@ -52,6 +53,7 @@ export function createApiRoute<
     req: NextRequest,
     context: { params: Promise<P> },
   ): Promise<NextResponse<ApiResponse<T>>> => {
+    await connection();
     const params = await context.params;
     try {
       const data = await handler(req, { params });
@@ -80,6 +82,30 @@ export function createApiRoute<
             },
           },
           { status: 401 },
+        );
+      }
+      if (error instanceof PermissionError) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              message: error.message,
+              code: 'FORBIDDEN',
+            },
+          },
+          { status: 403 },
+        );
+      }
+      if (error instanceof NotFoundError) {
+        return NextResponse.json(
+          {
+            success: false,
+            error: {
+              message: error.message,
+              code: 'NOT_FOUND',
+            },
+          },
+          { status: 404 },
         );
       }
       captureUnexpected(error);

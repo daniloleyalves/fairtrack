@@ -5,7 +5,7 @@ import {
   ACCESS_VIEW_ROLES,
   MemberRolesEnum,
 } from '@/lib/auth/auth-permissions';
-import { getActiveFairteiler } from '@/server/fairteiler/queries';
+import { getActiveFairteiler } from '@/server/fairteiler/api-client';
 import { fairteilerKeys } from '@/server/fairteiler/query-keys';
 import { AccessViewTable } from './access-view-table';
 import { MemberTable } from './member-table';

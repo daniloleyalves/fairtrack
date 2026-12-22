@@ -20,6 +20,19 @@ On release: rename `[Unreleased]` to `[X.Y.Z] - YYYY-MM-DD` and create a new emp
 
 ## [Unreleased]
 
+## [1.2.3] - 2026-12-22
+
+### Fixed
+
+- The fairteiler history page no longer times out with a 504. All reads from the browser now go through GET API routes under `/api` instead of server actions, and every response is validated with a zod schema.
+- A contribution with several items is saved completely or not at all; a dropped database connection midway can no longer leave it partly saved. Editing a contribution in the fairteiler history is saved the same way.
+- On phones, the dock in the user area no longer covers the end of the page, such as the AI feedback after a contribution.
+- The map no longer asks to allow location access when access is already granted. When the position can't be found, it now says so and offers a retry.
+
+### Deployment notes
+
+- No database migrations.
+
 ## [1.2.2] - 2026-10-17
 
 ### Fixed

@@ -9,7 +9,7 @@ import {
 } from '@/server/fairteiler/actions';
 import { invokeAction } from '@/lib/hooks/use-form-action';
 import { fairteilerKeys } from '@/server/fairteiler/query-keys';
-import { getTags } from '@/server/fairteiler/queries';
+import { getTags } from '@/server/fairteiler/api-client';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FairteilerTagsSkeleton } from './fairteiler-tags-skeleton';
 

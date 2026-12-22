@@ -11,7 +11,7 @@ import {
   updateFairteilerTutorialAction,
   updateFairteilerTutorialStepAction,
 } from '@/server/tutorial/actions';
-import { getFairteilerTutorialWithSteps } from '@/server/tutorial/queries';
+import { getFairteilerTutorialWithSteps } from '@/server/tutorial/api-client';
 import { tutorialKeys } from '@/server/tutorial/query-keys';
 import { toast } from 'sonner';
 import { invokeAction } from '@/lib/hooks/use-form-action';

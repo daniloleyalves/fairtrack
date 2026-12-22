@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { getContributions } from '@/server/contribution/queries';
+import { getContributions } from '@/server/contribution/api-client';
 import { contributionKeys } from '@/server/contribution/query-keys';
 import { ReportingDashboard } from './reporting-dashboard';
 import { ReportingGridSkeleton } from './reporting-grid-skeleton';

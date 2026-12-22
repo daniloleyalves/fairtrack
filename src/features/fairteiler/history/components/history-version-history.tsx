@@ -3,7 +3,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { formatInTimeZone } from 'date-fns-tz';
 import { Skeleton } from '@/components/ui/skeleton';
-import { getVersionHistoryByCheckinId } from '@/server/contribution/queries';
+import { getVersionHistoryByCheckinId } from '@/server/contribution/api-client';
 import { contributionKeys } from '@/server/contribution/query-keys';
 
 interface VersionHistoryProps {

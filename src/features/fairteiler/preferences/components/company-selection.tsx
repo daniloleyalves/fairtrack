@@ -10,7 +10,7 @@ import {
   getCompanies,
   getCompaniesByFairteiler,
   getOrigins,
-} from '@server/fairteiler/queries';
+} from '@server/fairteiler/api-client';
 import { companyKeys, originKeys } from '@server/fairteiler/query-keys';
 import { CompanyWithOrigin, GenericItem } from '@server/db/db-types';
 import { toast } from 'sonner';
