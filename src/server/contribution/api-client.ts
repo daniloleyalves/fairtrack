@@ -1,10 +1,11 @@
-import { apiGet, type ApiResult } from '@/lib/api-fetch';
+import { apiGet } from '@/lib/api-fetch';
 import type * as queries from './queries';
+import { contributionsSchema, versionHistorySchema } from './response-schemas';
 
 export const getContributions = (
   options?: Parameters<typeof queries.getContributions>[0],
 ) =>
-  apiGet<ApiResult<typeof queries.getContributions>>('/api/contributions', {
+  apiGet('/api/contributions', contributionsSchema, {
     platformWide: options?.platformWide,
     from: options?.dateRange?.from,
     to: options?.dateRange?.to,
@@ -13,6 +14,7 @@ export const getContributions = (
   });
 
 export const getVersionHistoryByCheckinId = (checkinId: string) =>
-  apiGet<ApiResult<typeof queries.getVersionHistoryByCheckinId>>(
+  apiGet(
     `/api/contributions/${encodeURIComponent(checkinId)}/version-history`,
+    versionHistorySchema,
   );

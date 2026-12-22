@@ -1,24 +1,27 @@
-import { apiGet, type ApiResult } from '@/lib/api-fetch';
+import { apiGet } from '@/lib/api-fetch';
+import { contributionsSchema } from '../contribution/response-schemas';
 import type * as queries from './queries';
+import {
+  userDashboardSchema,
+  userPreferencesSchema,
+  userProfileSchema,
+} from './response-schemas';
 
 export const getUserProfile = () =>
-  apiGet<ApiResult<typeof queries.getUserProfile>>('/api/user/profile');
+  apiGet('/api/user/profile', userProfileSchema);
 
 export const getUserDashboardData = () =>
-  apiGet<ApiResult<typeof queries.getUserDashboardData>>('/api/user/dashboard');
+  apiGet('/api/user/dashboard', userDashboardSchema);
 
 export const getUserPreferences = () =>
-  apiGet<ApiResult<typeof queries.getUserPreferences>>('/api/user/preferences');
+  apiGet('/api/user/preferences', userPreferencesSchema);
 
 export const getUserContributions = (
   options?: Parameters<typeof queries.getUserContributions>[0],
 ) =>
-  apiGet<ApiResult<typeof queries.getUserContributions>>(
-    '/api/user/contributions',
-    {
-      from: options?.dateRange?.from,
-      to: options?.dateRange?.to,
-      limit: options?.limit,
-      offset: options?.offset,
-    },
-  );
+  apiGet('/api/user/contributions', contributionsSchema, {
+    from: options?.dateRange?.from,
+    to: options?.dateRange?.to,
+    limit: options?.limit,
+    offset: options?.offset,
+  });

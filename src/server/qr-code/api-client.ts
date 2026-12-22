@@ -1,5 +1,5 @@
-import { apiGet, type ApiResult } from '@/lib/api-fetch';
-import type * as queries from './queries';
+import { apiGet } from '@/lib/api-fetch';
+import { qrCodesSchema } from './response-schemas';
 
 export const getQrCodes = () =>
-  apiGet<ApiResult<typeof queries.getQrCodes>>('/api/fairteiler/qr-codes');
+  apiGet('/api/fairteiler/qr-codes', qrCodesSchema);

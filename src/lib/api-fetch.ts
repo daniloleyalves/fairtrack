@@ -1,10 +1,8 @@
 import type { ApiResponse } from '@server/api-helpers';
+import * as Sentry from '@sentry/nextjs';
+import type { z } from 'zod';
 
 type QueryValue = string | number | boolean | Date | null | undefined;
-
-export type ApiResult<F extends (...args: never[]) => unknown> = Awaited<
-  ReturnType<F>
->;
 
 const ERROR_NAMES: Record<number, string> = {
   401: 'AuthError',
@@ -23,14 +21,6 @@ export class ApiError extends Error {
   }
 }
 
-const ISO_DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d{1,3})?Z$/;
-
-function reviveDates(_key: string, value: unknown) {
-  return typeof value === 'string' && ISO_DATE_TIME.test(value)
-    ? new Date(value)
-    : value;
-}
-
 function toSearchParams(params: Record<string, QueryValue>) {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
@@ -43,27 +33,35 @@ function toSearchParams(params: Record<string, QueryValue>) {
   return search.toString();
 }
 
-function parseBody<T>(text: string): ApiResponse<T> | undefined {
+function parseBody(text: string): ApiResponse<unknown> | undefined {
   try {
-    return JSON.parse(text, reviveDates) as ApiResponse<T>;
+    return JSON.parse(text) as ApiResponse<unknown>;
   } catch {
     return undefined;
   }
 }
 
-export async function apiGet<T>(
+export async function apiGet<S extends z.ZodType>(
   path: string,
+  schema: S,
   params: Record<string, QueryValue> = {},
-): Promise<T> {
+): Promise<z.output<S>> {
   const search = toSearchParams(params);
   const response = await fetch(search ? `${path}?${search}` : path, {
     headers: { Accept: 'application/json' },
     cache: 'no-store',
   });
-  const body = parseBody<T>(await response.text());
+  const body = parseBody(await response.text());
 
   if (response.ok && body?.success) {
-    return body.data;
+    const result = schema.safeParse(body.data);
+    if (result.success) return result.data;
+    Sentry.captureException(result.error, { tags: { api_path: path } });
+    throw new ApiError(
+      `Unexpected response from ${path}`,
+      response.status,
+      'INVALID_RESPONSE',
+    );
   }
 
   const error = body && !body.success ? body.error : undefined;

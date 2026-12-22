@@ -1,7 +1,5 @@
-import { apiGet, type ApiResult } from '@/lib/api-fetch';
-import type * as queries from './queries';
+import { apiGet } from '@/lib/api-fetch';
+import { fairteilerTutorialSchema } from './response-schemas';
 
 export const getFairteilerTutorialWithSteps = () =>
-  apiGet<ApiResult<typeof queries.getFairteilerTutorialWithSteps>>(
-    '/api/fairteiler/tutorial',
-  );
+  apiGet('/api/fairteiler/tutorial', fairteilerTutorialSchema);

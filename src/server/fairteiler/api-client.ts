@@ -1,40 +1,36 @@
-import { apiGet, type ApiResult } from '@/lib/api-fetch';
-import type * as queries from './queries';
+import { apiGet } from '@/lib/api-fetch';
+import {
+  activeFairteilerSchema,
+  companiesSchema,
+  fairteilerDashboardSchema,
+  fairteilersSchema,
+  genericItemsSchema,
+  tagsSchema,
+} from './response-schemas';
 
 export const getFairteilers = () =>
-  apiGet<ApiResult<typeof queries.getFairteilers>>('/api/fairteilers');
+  apiGet('/api/fairteilers', fairteilersSchema);
 
 export const getActiveFairteiler = () =>
-  apiGet<ApiResult<typeof queries.getActiveFairteiler>>('/api/fairteiler');
+  apiGet('/api/fairteiler', activeFairteilerSchema);
 
 export const getFairteilerDashboardData = () =>
-  apiGet<ApiResult<typeof queries.getFairteilerDashboardData>>(
-    '/api/fairteiler/dashboard',
-  );
+  apiGet('/api/fairteiler/dashboard', fairteilerDashboardSchema);
 
-export const getTags = () =>
-  apiGet<ApiResult<typeof queries.getTags>>('/api/fairteiler/tags');
+export const getTags = () => apiGet('/api/fairteiler/tags', tagsSchema);
 
-export const getOrigins = () =>
-  apiGet<ApiResult<typeof queries.getOrigins>>('/api/origins');
+export const getOrigins = () => apiGet('/api/origins', genericItemsSchema);
 
 export const getOriginsByFairteiler = () =>
-  apiGet<ApiResult<typeof queries.getOriginsByFairteiler>>(
-    '/api/fairteiler/origins',
-  );
+  apiGet('/api/fairteiler/origins', genericItemsSchema);
 
 export const getCategories = () =>
-  apiGet<ApiResult<typeof queries.getCategories>>('/api/categories');
+  apiGet('/api/categories', genericItemsSchema);
 
 export const getCategoriesByFairteiler = () =>
-  apiGet<ApiResult<typeof queries.getCategoriesByFairteiler>>(
-    '/api/fairteiler/categories',
-  );
+  apiGet('/api/fairteiler/categories', genericItemsSchema);
 
-export const getCompanies = () =>
-  apiGet<ApiResult<typeof queries.getCompanies>>('/api/companies');
+export const getCompanies = () => apiGet('/api/companies', companiesSchema);
 
 export const getCompaniesByFairteiler = () =>
-  apiGet<ApiResult<typeof queries.getCompaniesByFairteiler>>(
-    '/api/fairteiler/companies',
-  );
+  apiGet('/api/fairteiler/companies', genericItemsSchema);

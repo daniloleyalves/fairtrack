@@ -1,9 +1,6 @@
-import { apiGet, type ApiResult } from '@/lib/api-fetch';
+import { apiGet } from '@/lib/api-fetch';
 import type { AnnouncementAudience } from './dal';
-import type * as queries from './queries';
+import { visibleAnnouncementsSchema } from './response-schemas';
 
 export const getVisibleAnnouncements = (audience: AnnouncementAudience) =>
-  apiGet<ApiResult<typeof queries.getVisibleAnnouncements>>(
-    '/api/announcements',
-    { audience },
-  );
+  apiGet('/api/announcements', visibleAnnouncementsSchema, { audience });
