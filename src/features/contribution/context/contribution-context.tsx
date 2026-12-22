@@ -16,14 +16,14 @@ import {
   getCategoriesByFairteiler,
   getCompaniesByFairteiler,
   getOriginsByFairteiler,
-} from '@/server/fairteiler/queries';
+} from '@/server/fairteiler/api-client';
 import {
   categoryKeys,
   companyKeys,
   fairteilerKeys,
   originKeys,
 } from '@/server/fairteiler/query-keys';
-import { getFairteilerTutorialWithSteps } from '@/server/tutorial/queries';
+import { getFairteilerTutorialWithSteps } from '@/server/tutorial/api-client';
 import { tutorialKeys } from '@/server/tutorial/query-keys';
 
 export type LocationStatus =

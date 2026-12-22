@@ -2,7 +2,7 @@
 
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
-import { getUserContributions } from '@/server/user/queries';
+import { getUserContributions } from '@/server/user/api-client';
 import { userKeys } from '@/server/user/query-keys';
 
 const INITIAL_OPTIONS = { limit: 100 } as const;

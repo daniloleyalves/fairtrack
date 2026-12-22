@@ -15,7 +15,7 @@ import {
   getContributorLabel,
 } from '../history-table-config';
 
-vi.mock('@/server/contribution/queries', () => ({
+vi.mock('@/server/contribution/api-client', () => ({
   getVersionHistoryByCheckinId: vi.fn(),
 }));
 vi.mock('../components/history-edit-modal', () => ({

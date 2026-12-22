@@ -1,7 +1,7 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { getUserDashboardData } from '@/server/user/queries';
+import { getUserDashboardData } from '@/server/user/api-client';
 import { userKeys } from '@/server/user/query-keys';
 import { UserDashboard } from './user-dashboard';
 import { UserDashboardGridSkeleton } from './user-dashboard-grid-skeleton';

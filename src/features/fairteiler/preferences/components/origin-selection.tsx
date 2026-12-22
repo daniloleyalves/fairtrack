@@ -7,7 +7,10 @@ import {
   suggestNewOriginAction,
   updateOriginAction,
 } from '@server/fairteiler/actions';
-import { getOrigins, getOriginsByFairteiler } from '@server/fairteiler/queries';
+import {
+  getOrigins,
+  getOriginsByFairteiler,
+} from '@server/fairteiler/api-client';
 import { originKeys } from '@server/fairteiler/query-keys';
 import { GenericItem } from '@server/db/db-types';
 import { Badge } from '@ui/badge';

@@ -1,15 +1,13 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import {
-  getClientEnvVariables,
-  type ClientEnvVariables,
-} from '@/lib/services/client-env';
+import { apiGet } from '@/lib/api-fetch';
+import type { ClientEnvVariables } from '@/lib/services/client-env';
 
 export function useClientEnv() {
   const result = useQuery<ClientEnvVariables>({
     queryKey: ['client-env'],
-    queryFn: getClientEnvVariables,
+    queryFn: () => apiGet<ClientEnvVariables>('/api/client-env'),
     staleTime: 60_000,
     refetchOnWindowFocus: false,
     refetchOnReconnect: false,

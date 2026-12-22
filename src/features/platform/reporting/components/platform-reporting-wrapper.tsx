@@ -1,9 +1,9 @@
 'use client';
 
 import { useQuery } from '@tanstack/react-query';
-import { getContributions } from '@/server/contribution/queries';
+import { getContributions } from '@/server/contribution/api-client';
 import { contributionKeys } from '@/server/contribution/query-keys';
-import { getFairteilers } from '@/server/fairteiler/queries';
+import { getFairteilers } from '@/server/fairteiler/api-client';
 import { fairteilerKeys } from '@/server/fairteiler/query-keys';
 import { PlatformReportingDashboard } from './platform-reporting-dashboard';
 import { PlatformReportingGridSkeleton } from './platform-reporting-grid-skeleton';
