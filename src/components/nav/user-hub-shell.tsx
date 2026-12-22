@@ -1,4 +1,5 @@
 import { Dock } from '@/components/ui/dock';
+import { cn } from '@/lib/utils';
 import { DockButton } from '@/components/ui/dock-button';
 import { FairteilerDockButton } from './fairteiler-dock-button';
 
@@ -19,7 +20,12 @@ export function UserHubShell({
       {/* Decorative background element */}
       <span className='absolute top-0 h-80 w-full rounded-b-lg bg-primary shadow-md'></span>
       {/* Content container */}
-      <div className='relative z-10 mx-auto max-w-7xl'>
+      <div
+        className={cn(
+          'relative z-10 mx-auto max-w-7xl',
+          showDock && 'pb-24 md:pb-0',
+        )}
+      >
         {nav}
         {children}
       </div>
